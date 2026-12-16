@@ -1,1 +1,741 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Recarga de baterías de carro a domicilio. Servicio rápido y confiable.">
+  <title>Batería Express | Recargas a Domicilio</title>
+  <style>
+    :root {
+      --primary: #0ea5e9;
+      --primary-dark: #0284c7;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --radius: 16px;
+    }
 
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100dvh;
+      padding-bottom: 90px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--primary), #38bdf8);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 36px 20px 28px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      font-weight: 600;
+      font-size: 1.05rem;
+      padding: 16px 32px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .cta-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Sections */
+    .section {
+      padding: 20px;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cards {
+      display: grid;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      border: 1px solid #334155;
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      background: rgba(14, 165, 233, 0.15);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Steps */
+    .steps {
+      display: grid;
+      gap: 12px;
+    }
+
+    .step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--card);
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1px solid #334155;
+    }
+
+    .step-num {
+      width: 32px;
+      height: 32px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .step h4 {
+      font-size: 0.95rem;
+      margin-bottom: 2px;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* Form */
+    .form-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid #334155;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 13px 14px;
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--success);
+      color: white;
+      font-weight: 600;
+      font-size: 1.05rem;
+      padding: 15px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .submit-btn:active {
+      opacity: 0.9;
+    }
+
+    /* Footer */
+    footer {
+      padding: 30px 20px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid #1e293b;
+      margin-top: 20px;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      margin: 0 8px;
+    }
+
+    /* Bottom nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(15, 23, 42, 0.97);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid #1e293b;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
+      z-index: 100;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 12px;
+      transition: color 0.2s;
+    }
+
+    .nav-item.active,
+    .nav-item:active {
+      color: var(--primary);
+    }
+
+    .nav-item span {
+      font-size: 1.35rem;
+    }
+
+    /* Cookie banner */
+    #cookie-banner {
+      position: fixed;
+      bottom: 85px;
+      left: 12px;
+      right: 12px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 16px;
+      z-index: 200;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      display: none;
+    }
+
+    #cookie-banner.show {
+      display: block;
+      animation: slideUp 0.35s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    #cookie-banner p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .cookie-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .cookie-btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    .cookie-accept {
+      background: var(--primary);
+      color: white;
+    }
+
+    .cookie-reject {
+      background: #334155;
+      color: var(--text);
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      z-index: 300;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--bg);
+      width: 100%;
+      max-height: 85vh;
+      border-radius: 24px 24px 0 0;
+      padding: 24px 20px;
+      overflow-y: auto;
+      animation: slideUp 0.3s ease;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.25rem;
+    }
+
+    .close-modal {
+      background: #334155;
+      border: none;
+      color: white;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .policy-text {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .policy-text h3 {
+      color: var(--text);
+      margin: 18px 0 8px;
+      font-size: 1rem;
+    }
+
+    .policy-text p {
+      margin-bottom: 10px;
+    }
+
+    /* WhatsApp float */
+    .wa-float {
+      position: fixed;
+      bottom: 95px;
+      right: 16px;
+      width: 56px;
+      height: 56px;
+      background: #25d366;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.7rem;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.4);
+      z-index: 90;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <div class="logo-icon">🔋</div>
+      <span>Batería Express</span>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Recarga de baterías<br>a domicilio</h1>
+    <p>Servicio rápido y profesional. Llegamos donde estés.</p>
+    <a href="#solicitar" class="cta-btn">Solicitar ahora</a>
+  </section>
+
+  <!-- Servicios -->
+  <section class="section">
+    <h2 class="section-title">⚡ Nuestros servicios</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">🔋</div>
+        <h3>Recarga de batería</h3>
+        <p>Recuperamos tu batería descargada con equipos profesionales.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🚗</div>
+        <h3>Servicio a domicilio</h3>
+        <p>Vamos a tu casa, trabajo o donde se haya quedado el vehículo.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🛠️</div>
+        <h3>Diagnóstico gratuito</h3>
+        <p>Revisamos el estado de la batería y el sistema de carga.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cómo funciona -->
+  <section class="section">
+    <h2 class="section-title">📍 Cómo funciona</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h4>Solicita el servicio</h4>
+          <p>Llena el formulario o escríbenos por WhatsApp.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <h4>Confirmamos ubicación</h4>
+          <p>Te contactamos para confirmar dirección y tiempo estimado.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <h4>Recibes el servicio</h4>
+          <p>Nuestro técnico llega, recarga y deja tu vehículo listo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Formulario -->
+  <section class="section" id="solicitar">
+    <h2 class="section-title">📝 Solicitar servicio</h2>
+    <div class="form-card">
+      <form id="service-form" onsubmit="return handleSubmit(event)">
+        <div class="form-group">
+          <label>Nombre completo</label>
+          <input type="text" name="nombre" required placeholder="Tu nombre">
+        </div>
+        <div class="form-group">
+          <label>Teléfono / WhatsApp</label>
+          <input type="tel" name="telefono" required placeholder="300 123 4567">
+        </div>
+        <div class="form-group">
+          <label>Ciudad / Zona</label>
+          <input type="text" name="zona" required placeholder="Ej: Bogotá, norte">
+        </div>
+        <div class="form-group">
+          <label>Dirección</label>
+          <input type="text" name="direccion" required placeholder="Calle, número, barrio">
+        </div>
+        <div class="form-group">
+          <label>Tipo de vehículo</label>
+          <select name="vehiculo" required>
+            <option value="">Selecciona...</option>
+            <option value="carro">Carro / Sedán</option>
+            <option value="suv">SUV / Camioneta</option>
+            <option value="moto">Moto</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Detalles (opcional)</label>
+          <textarea name="detalles" placeholder="Marca del vehículo, síntomas, etc."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Enviar solicitud</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Batería Express</p>
+    <p style="margin-top: 10px;">
+      <a href="#" onclick="openModal('privacy'); return false;">Política de Privacidad</a> ·
+      <a href="#" onclick="openModal('terms'); return false;">Términos de Uso</a>
+    </p>
+  </footer>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <a href="#" class="nav-item active" onclick="scrollToTop(); return false;">
+      <span>🏠</span>
+      Inicio
+    </a>
+    <a href="#solicitar" class="nav-item">
+      <span>📝</span>
+      Solicitar
+    </a>
+    <a href="https://wa.me/573001234567" class="nav-item" target="_blank">
+      <span>💬</span>
+      WhatsApp
+    </a>
+    <a href="#" class="nav-item" onclick="openModal('privacy'); return false;">
+      <span>📄</span>
+      Políticas
+    </a>
+  </nav>
+
+  <!-- WhatsApp flotante -->
+  <a href="https://wa.me/573001234567" class="wa-float" target="_blank" title="WhatsApp">
+    💬
+  </a>
+
+  <!-- Cookie Banner -->
+  <div id="cookie-banner">
+    <p>Usamos cookies para mejorar tu experiencia y analizar el tráfico del sitio. Al continuar, aceptas nuestra <a href="#" onclick="openModal('privacy'); return false;" style="color:var(--primary)">Política de Privacidad</a>.</p>
+    <div class="cookie-actions">
+      <button class="cookie-btn cookie-reject" onclick="rejectCookies()">Rechazar</button>
+      <button class="cookie-btn cookie-accept" onclick="acceptCookies()">Aceptar</button>
+    </div>
+  </div>
+
+  <!-- Modal Políticas -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-title">Política de Privacidad</h2>
+        <button class="close-modal" onclick="closeModal()">×</button>
+      </div>
+      <div class="policy-text" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    // ===== Cookies =====
+    function checkCookies() {
+      if (!localStorage.getItem('cookiesAccepted')) {
+        document.getElementById('cookie-banner').classList.add('show');
+      }
+    }
+
+    function acceptCookies() {
+      localStorage.setItem('cookiesAccepted', 'true');
+      document.getElementById('cookie-banner').classList.remove('show');
+    }
+
+    function rejectCookies() {
+      localStorage.setItem('cookiesAccepted', 'false');
+      document.getElementById('cookie-banner').classList.remove('show');
+    }
+
+    // ===== Modal =====
+    const privacyContent = `
+      <h3>1. Información que recopilamos</h3>
+      <p>Recopilamos los datos que nos proporcionas voluntariamente al solicitar el servicio: nombre, teléfono, dirección y datos del vehículo. También podemos recopilar información técnica básica (dirección IP, tipo de dispositivo y navegador) para mejorar el funcionamiento del sitio.</p>
+
+      <h3>2. Uso de la información</h3>
+      <p>Utilizamos tus datos exclusivamente para contactarte, coordinar el servicio de recarga de baterías a domicilio y dar seguimiento a tu solicitud. No vendemos ni compartimos tu información con terceros para fines comerciales.</p>
+
+      <h3>3. Cookies</h3>
+      <p>Usamos cookies técnicas y de análisis (cuando las aceptas) para mejorar la experiencia de navegación y entender cómo se utiliza el sitio. Puedes rechazarlas en cualquier momento desde el banner de cookies.</p>
+
+      <h3>4. Conservación de datos</h3>
+      <p>Conservamos tus datos solo el tiempo necesario para prestar el servicio y cumplir con obligaciones legales. Puedes solicitar la eliminación de tus datos escribiéndonos.</p>
+
+      <h3>5. Derechos del titular</h3>
+      <p>De acuerdo con la legislación aplicable (incluyendo Ley 1581 de 2012 en Colombia), tienes derecho a conocer, actualizar, rectificar y eliminar tus datos personales. Para ejercer estos derechos contáctanos por WhatsApp o correo.</p>
+
+      <h3>6. Seguridad</h3>
+      <p>Implementamos medidas razonables para proteger tu información. Sin embargo, ningún sistema es 100% seguro.</p>
+
+      <h3>7. Contacto</h3>
+      <p>Para consultas sobre privacidad o para ejercer tus derechos, contáctanos a través del WhatsApp indicado en esta página.</p>
+    `;
+
+    const termsContent = `
+      <h3>1. Aceptación de los términos</h3>
+      <p>Al utilizar este sitio y solicitar nuestros servicios, aceptas estos Términos de Uso.</p>
+
+      <h3>2. Descripción del servicio</h3>
+      <p>Ofrecemos servicio de recarga y diagnóstico de baterías de vehículos a domicilio. El servicio está sujeto a disponibilidad de técnicos y cobertura geográfica.</p>
+
+      <h3>3. Solicitudes y confirmación</h3>
+      <p>El envío del formulario no garantiza automáticamente el servicio. Un asesor te contactará para confirmar disponibilidad, precio y tiempo estimado de llegada.</p>
+
+      <h3>4. Precios y pagos</h3>
+      <p>Los precios se informan al momento de la confirmación. El pago se realiza según lo acordado con el técnico o la empresa (efectivo, transferencia u otros medios disponibles).</p>
+
+      <h3>5. Responsabilidades</h3>
+      <p>El cliente debe proporcionar información veraz sobre la ubicación y el estado del vehículo. No nos hacemos responsables por daños preexistentes en la batería o el sistema eléctrico del vehículo.</p>
+
+      <h3>6. Cancelaciones</h3>
+      <p>Puedes cancelar o reprogramar el servicio comunicándote con nosotros con la mayor anticipación posible.</p>
+
+      <h3>7. Limitación de responsabilidad</h3>
+      <p>Nuestro servicio se presta con diligencia profesional. No garantizamos resultados específicos en todos los casos, ya que el estado de la batería puede variar.</p>
+
+      <h3>8. Modificaciones</h3>
+      <p>Nos reservamos el derecho de actualizar estos términos en cualquier momento. Los cambios se publicarán en esta página.</p>
+    `;
+
+    function openModal(type) {
+      const modal = document.getElementById('modal');
+      const title = document.getElementById('modal-title');
+      const body = document.getElementById('modal-body');
+
+      if (type === 'privacy') {
+        title.textContent = 'Política de Privacidad';
+        body.innerHTML = privacyContent;
+      } else {
+        title.textContent = 'Términos de Uso';
+        body.innerHTML = termsContent;
+      }
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    // Cerrar modal al hacer clic fuera
+    document.getElementById('modal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+
+    // ===== Formulario =====
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const data = new FormData(form);
+      const nombre = data.get('nombre');
+      const telefono = data.get('telefono');
+      const zona = data.get('zona');
+      const direccion = data.get('direccion');
+      const vehiculo = data.get('vehiculo');
+      const detalles = data.get('detalles') || 'Ninguno';
+
+      const mensaje = `Hola! Quiero solicitar recarga de batería a domicilio.%0A%0A` +
+        `*Nombre:* ${nombre}%0A` +
+        `*Teléfono:* ${telefono}%0A` +
+        `*Zona:* ${zona}%0A` +
+        `*Dirección:* ${direccion}%0A` +
+        `*Vehículo:* ${vehiculo}%0A` +
+        `*Detalles:* ${detalles}`;
+
+      // Cambia este número por el tuyo real
+      const whatsappNumber = '573001234567';
+      window.open(`https://wa.me/${whatsappNumber}?text=${mensaje}`, '_blank');
+      
+      alert('Te redirigimos a WhatsApp para completar la solicitud.');
+      return false;
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Iniciar
+    document.addEventListener('DOMContentLoaded', checkCookies);
+  </script>
+</body>
+</html>
